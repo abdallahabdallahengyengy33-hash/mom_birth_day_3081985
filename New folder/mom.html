@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>my mom</title>
+  <style>
+    :root {
+      --pink-1: #ffe3f0;
+      --pink-2: #ffd1e6;
+      --pink-3: #ffbfdd;
+      --text: #4b1f2b;
+      --card: #ffffff;
+      --shadow: rgba(0,0,0,.12);
+    }
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 100% -10%, var(--pink-3), transparent 60%),
+        radial-gradient(900px 600px at -10% 100%, var(--pink-2), transparent 60%),
+        var(--pink-1);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 22c-2.7-6.3-14-6.3-14 3.1 0 6.2 6 10.7 14 16.9 8-6.2 14-10.7 14-16.9 0-9.4-11.3-9.4-14-3.1z' fill='%23ff6ea6' fill-opacity='.20'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+      opacity: .4;
+    }
+    .container {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 48px 16px 96px;
+    }
+    .stack {
+      width: min(900px, 94vw);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px var(--shadow);
+      padding: 12px;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background: #000;
+    }
+    .start {
+      position: fixed;
+      left: 50%;
+      top: 24px;
+      transform: translateX(-50%);
+      background: #ff4f8b;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(255, 79, 139, .35);
+      cursor: pointer;
+      transition: transform .12s ease;
+      z-index: 30;
+    }
+    .start:active { transform: translateX(-50%) scale(.98); }
+    .hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+    .heart {
+      position: absolute;
+      width: 18px; height: 18px;
+      transform: translate(-50%, 0) rotate(45deg);
+      opacity: 0.95;
+      animation: floatUp linear forwards;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    .heart::before { left: -9px; top: 0; }
+    .heart::after  { left: 0; top: -9px; }
+    @keyframes floatUp {
+      0%   { transform: translate(-50%, 0) rotate(45deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translate(-50%, -120vh) rotate(45deg); opacity: 0; }
+    }
+    .love-note {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: #fff4f8;
+      border: 2px dashed #ff7aa7;
+      color: #a21c4e;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all .5s ease .1s;
+      z-index: 40;
+    }
+    .love-note.show { transform: translateY(0); opacity: 1; }
+    .love-note small { opacity: .8; }
+  </style>
+</head>
+<body>
+  <button class="start" id="startBtn" style="display:none">start ▶️ </button>
+  <div class="hearts-layer" id="hearts"></div>
+  <div class="container">
+    <div class="stack" id="stack">
+      <div class="card"><video id="v1" playsinline muted preload="metadata" controlslist="nodownload noplaybackrate">
+        <!-- first video -->
+        <source src="DJI 20250825180625 0131 D.mp4" type="video/mp4" />
+      </video></div>
+      <div class="card"><video id="v2" playsinline muted preload="metadata" controlslist="nodownload noplaybackrate">
+        <!-- second video -->
+        <source src="DJI 20250825180625 0131 D (1).mp4" type="video/mp4" />
+      </video></div>
+      <div class="card"><video id="v3" playsinline muted preload="metadata" controlslist="nodownload noplaybackrate">
+        <!-- third video -->
+        <source src="DJI 20250825173746 0129 D.mp4" type="video/mp4" />
+      </video></div>
+    </div>
+  </div>
+  <div class="love-note" id="loveNote">💌 love massage: <strong>I love you mom , you are the pest mom ever and never!</strong><br><small>-| love you |-</small></div>
+  <script>
+    const videos = [
+      document.getElementById('v1'),
+      document.getElementById('v2'),
+      document.getElementById('v3')
+    ];
+    const startBtn = document.getElementById('startBtn');
+    const loveNote = document.getElementById('loveNote');
+    const heartsLayer = document.getElementById('hearts');
+    videos.forEach(v => {
+      v.muted = true;
+      v.controls = true;
+      v.playsInline = true;
+    });
+    let current = 0;
+
+    function playIndex(i) {
+      if (i >= videos.length) {
+        loveNote.classList.add('show');
+        return;
+      }
+      current = i;
+      const v = videos[i];
+      v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        const p = v.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(() => showStart());
+        }
+      }, 200);
+    }
+    videos.forEach((v, idx) => {
+      v.addEventListener('ended', () => {
+        burstHearts(22 + Math.floor(Math.random()*10));
+        setTimeout(() => playIndex(idx + 1), 500);
+      });
+    });
+    function showStart() {
+      startBtn.style.display = 'inline-flex';
+    }
+    startBtn.addEventListener('click', () => {
+      startBtn.style.display = 'none';
+      playIndex(current);
+    });
+    window.addEventListener('load', () => {
+      const tryAuto = () => playIndex(0);
+      setTimeout(tryAuto, 300);
+    });
+    function burstHearts(count = 24) {
+      const colors = ['#ff4f8b', '#ff6ea6', '#ff8fbd', '#ffb0d1'];
+      const durationMin = 1800;
+      const durationVar = 1400;
+      const bottomBase = 60;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        const size = 12 + Math.random() * 16;
+        h.style.width = h.style.height = size + 'px';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.bottom = (bottomBase + Math.random()*60) + 'px';
+        h.style.color = colors[Math.floor(Math.random() * colors.length)];
+        const dur = durationMin + Math.random() * durationVar;
+        h.style.animationDuration = dur + 'ms';
+        h.animate([
+          { transform: 'translate(-50%, 0) rotate(45deg)' },
+          { transform: `translate(calc(-50% + ${(-40 + Math.random()*80)}px), -120vh) rotate(45deg)` }
+        ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
+        heartsLayer.appendChild(h);
+        setTimeout(() => h.remove(), dur + 100);
+      }
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'm') {
+        const v = videos[current];
+        v.muted = !v.muted;
+      }
+    });
+  </script>
+</body>
+</html>
